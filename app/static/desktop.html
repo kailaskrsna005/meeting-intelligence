@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Meeting Intelligence · Desktop</title><link rel="stylesheet" href="/static/meet.css">
+<style>textarea{width:100%;min-height:72px;font:inherit;padding:10px;border:1px solid #d6e1dc;border-radius:8px} .turn{border-top:1px solid #d6e1dc;padding:14px 0}.turn input{max-width:240px}.turn button{margin:6px}audio{width:100%;max-width:500px}canvas{max-width:100%;border:1px solid #d6e1dc;touch-action:none;cursor:crosshair}#history button{display:block;margin:8px 0}#preview{width:100%;max-width:640px}input[type=checkbox]{width:auto;margin:10px}a{color:#276951}.actions{display:flex;gap:12px;flex-wrap:wrap}details{margin:12px 0}</style></head>
+<body><header><div class="brand">MI <span>Meeting Intelligence</span></div><nav>Mixed-audio fallback · <a href="/">Back to Meet bot</a></nav></header><main>
+<div class="intro"><p class="eyebrow">JOIN YOUR MEETING. WE TAKE NOTES.</p><h1>Your meeting, without an extra guest.</h1><p>Record on this computer, review the speakers, then get a clear report.</p></div>
+<div id="error" class="notice error" role="alert" hidden></div>
+<section class="panel"><h2>Start recording</h2><p>Join Meet normally on this laptop. Use headphones and the Windows default microphone and output device. For the full test, keep all three cameras on and the meeting grid visible on the selected screen; let everyone know you are recording.</p>
+<form id="record"><div class="row"><div><label for="monitor">Meeting screen</label><select id="monitor"><option value="1">Screen 1</option></select></div><div><label for="duration">Stop automatically after</label><select id="duration"><option value="180">3 minutes · demo</option><option value="600">10 minutes</option><option value="1800">30 minutes</option><option value="3600">1 hour</option></select></div><button id="start">Start recording</button></div></form>
+<div class="row"><div><label for="output-device">Meeting audio · match Meet's speaker</label><select id="output-device"><option value="">Windows default output</option></select></div><div><label for="microphone-device">Your microphone</label><select id="microphone-device"><option value="">Windows default microphone</option></select></div></div>
+<details><summary>Speech settings · language, voices and vocabulary</summary><div id="record-asr-settings"></div></details>
+<button id="refresh-audio" class="secondary">Refresh audio devices</button><p id="audio-route" class="hint">Connect headphones before starting. Select the same speaker/output device in Meet and here.</p>
+<details><summary>Check the selected screen</summary><button id="refresh" class="secondary">Refresh preview</button><p><img id="preview" alt="Selected monitor preview" hidden></p></details>
+<p class="hint">Records your microphone, everything playing through the default output, and one screen image every two seconds. Audio goes to AssemblyAI after stopping; reviewed text goes to Groq/Gemini. Close unrelated audio and private windows.</p></section>
+<section class="panel" aria-live="polite"><h2 id="stage">Ready</h2><p id="health"></p><button id="stop" class="danger" hidden>Stop recording</button><a id="report" hidden target="_blank" rel="noopener">Open report →</a></section>
+<div class="workspace"><section class="panel history"><h2>Saved meetings</h2><div id="history"></div><p><a href="/static/viva-guide.html" target="_blank">Learn the concepts &amp; practice your viva</a></p></section>
+<section class="panel review"><h2 id="review-title">Review speakers</h2><p id="review-note">Choose a saved meeting. Uncertain speaker names stay unknown until you verify them.</p><div id="review" hidden>
+<h3>1. Confirm who said what</h3><div id="speakers"></div>
+<p class="hint">Listen to examples from each voice. Naming a voice does not repair a merged cluster: correct the name on individual turns below when needed. Keep uncertain voices unnamed.</p>
+<details><summary>Improve this transcript using saved audio</summary><div id="retry-asr-settings"></div><p class="hint">Retry uses these settings and keeps the original audio. Changed transcripts require names to be confirmed again; earlier reviews are archived.</p></details>
+<div class="actions"><button id="retry" class="secondary">Retry transcription</button><button id="build">Save transcript &amp; build draft</button></div>
+<label><input id="require-faces" type="checkbox"> Include face association — confirm a tile for each reviewed speaker below.</label><p class="hint">Listen before naming. “Apply to this voice” labels that cluster; correct individual rows if it merged people. Edit transcription errors and clear duplicated echo or unrelated media. Names do not prove identity.</p>
+<audio id="player" controls preload="none" hidden></audio><p id="download-links"></p><details><summary>Review full transcript · correct individual speakers and words</summary><div id="turns"></div></details>
+<details id="vision"><summary>Face association · confirm who is in each tile</summary><p>Use only intervals where the same person stays in the same tile. Review the sampled frames first. Drag a rectangle around their whole tile, select their reviewed name, and enter the confirmed interval. Add separate intervals if the layout changes. Camera off or uncertain identity remains unavailable.</p>
+<label for="frame">Inspect frame</label><input id="frame" type="range" min="0" max="0" value="0"><p id="frame-time"></p><canvas id="canvas" width="800" height="450"></canvas>
+<div class="row"><div><label for="face-name">Reviewed name</label><select id="face-name"></select></div><div><label for="from">From (seconds)</label><input id="from" type="number" min="0" value="0"></div><div><label for="until">To (seconds)</label><input id="until" type="number" min="0"></div></div>
+<label><input id="stable" type="checkbox"> I checked this interval: the same person stays in this region, without a presentation or layout change.</label><button id="add-region" class="secondary">Save tile interval</button><ul id="regions"></ul></details>
+</div>
+<section id="final-review" hidden><h3>2. Review report &amp; export</h3>
+<p>Confirm names and transcript above first. Edit the draft below; remove proposals that were not agreed. Saving these edits is local and does not run AI again.</p>
+<p id="export-state" role="status"></p><details><summary>Quality notes</summary><ul id="report-warnings"></ul></details>
+<label for="edit-summary">Summary</label><textarea id="edit-summary"></textarea>
+<label for="edit-decisions">Decisions · one per line; leave empty if none</label><textarea id="edit-decisions"></textarea>
+<h4>Tasks</h4><div id="edit-tasks"></div><button id="add-task" class="secondary">Add task</button>
+<label for="edit-pending">Unresolved topics · one per line</label><textarea id="edit-pending"></textarea>
+<label><input id="confirm-export" type="checkbox"> I reviewed the speaker names, transcript, decisions and tasks. Unknown names are intentional.</label>
+<button id="save-export">Confirm &amp; prepare downloads</button><p id="final-downloads"></p>
+</section></section></div><footer><a href="/static/accuracy-validation.html">Speech accuracy test results</a> · Visual engagement describes head orientation, not mental attention. <a href="/">Meet bot · primary workflow</a> · <a href="/legacy">Original screen recorder</a></footer>
+</main><script src="/static/desktop.js"></script></body></html>

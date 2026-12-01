@@ -1,0 +1,15 @@
+{
+  "tables_unchanged": true,
+  "table_count": 3,
+  "source_preserved": true,
+  "live_acceptance_passed": false,
+  "detailed_diagram": "meeting_architecture_detailed.png",
+  "render_method": "Microsoft Word PDF export",
+  "pages": 5,
+  "all_pages_visually_reviewed": true,
+  "phone_capture": "1792524192_90932c",
+  "received_audio_sample_pct": 100,
+  "automatic_inferred_turns": 18,
+  "identity_regression_tests_passed": 12,
+  "multi_person_acceptance_pending": true
+}

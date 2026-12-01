@@ -1,0 +1,9 @@
+[server]
+# Disabled: the watcher introspects every loaded module's file path to know
+# what to watch, and chokes (harmlessly, just noisy tracebacks) on
+# speechbrain's lazy-loaded optional submodules (k2/transformers/flair --
+# none of which this project installs or needs; see PROGRESS.md's
+# "Diarization: hit the documented fallback for real" section for the same
+# speechbrain lazy-import quirk in a different context). Every run reloads
+# heavy models regardless, so hot-reload-on-save isn't worth much here.
+fileWatcherType = "none"

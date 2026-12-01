@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meeting Intelligence</title><link rel="stylesheet" href="/static/meet.css"></head>
+<body><header><div class="brand">MI <span>Meeting Intelligence</span></div></header>
+<main>
+<div class="intro"><h1>Focus on the conversation.</h1><p>Your meeting, captured and organized.</p></div>
+<div id="error" class="notice error" role="alert" hidden></div>
+<section class="panel" aria-labelledby="join-title"><h2 id="join-title">Start a meeting</h2>
+<form id="join"><label for="url">Google Meet link</label><input id="url" type="url" placeholder="https://meet.google.com/abc-defg-hij" required>
+<div class="row"><div><label for="duration">Record for</label><select id="duration"><option value="180">3 minutes</option><option value="300">5 minutes</option><option value="600">10 minutes</option></select></div><button id="start" type="submit">Join &amp; record</button></div>
+<p class="hint">In the bot browser, turn off its microphone and camera, then click Ask to join. Recording starts after admission. Let participants know you are recording.</p></form>
+<details><summary>Settings</summary><label for="provider">Transcription</label><select id="provider"><option value="deepgram">Deepgram</option><option value="assemblyai">AssemblyAI</option><option value="groq">Groq Whisper</option><option value="local">Local Whisper · slower</option></select><p class="hint">Audio is processed by the selected service, transcripts by Groq/Gemini, and sampled camera images by Jev through OpenRouter.</p><button id="preflight" class="secondary">Check connection</button><ul id="setup-checks"></ul><p id="setup-note" class="hint"></p><a href="/desktop">Use desktop recording instead</a></details></section>
+<section class="panel" aria-live="polite"><div class="row spread"><h2 id="stage">Ready</h2><span id="timer" class="timer"></span></div><div id="health" class="metrics"></div><p id="status-note" class="hint">No active recording. You can review saved meetings below.</p><button id="stop" class="danger" hidden>Stop &amp; build report</button></section>
+<div class="workspace"><section class="panel history"><h2>Saved meetings</h2><div id="history"></div></section>
+<section class="panel review"><div class="row spread"><h2 id="selected-title">Meeting report</h2><button id="build" hidden>Build report</button></div>
+<p id="empty" class="hint">Choose a saved meeting to listen, review speakers and open its report.</p>
+<div id="selected" hidden><p id="report-alert" class="notice" role="status" hidden></p><div id="downloads" class="row"></div><iframe id="report-preview" title="Meeting report" hidden></iframe><details><summary>Review speaker names</summary><p id="review-note" class="hint"></p><div id="tracks"></div><button id="save" class="secondary">Save names</button><p class="hint">Leave uncertain names unknown. Rebuild after changing names.</p></details>
+<details id="findings-editor" hidden><summary>Edit summary, decisions and tasks</summary><p id="findings-status" class="hint"></p><label for="edit-summary">Summary</label><textarea id="edit-summary" rows="4"></textarea><label for="edit-decisions">Decisions · one per line</label><textarea id="edit-decisions" rows="3"></textarea><h3>Tasks</h3><div id="edit-tasks"></div><button id="add-task" class="secondary">Add task</button><label for="edit-pending">Unresolved topics · one per line</label><textarea id="edit-pending" rows="3"></textarea><label><input id="confirm-findings" type="checkbox"> I reviewed the names, transcript and findings.</label><button id="save-findings">Save reviewed report</button><p class="hint">Changes update the report without another AI call. Rebuilding regenerates findings; the original generated report is retained.</p></details>
+<details><summary>Recording details</summary><div id="quality" class="quality" hidden><p class="hint" id="quality-note"></p><ul id="quality-checks"></ul></div><ul id="warnings"></ul></details>
+<div id="report-summary" hidden></div><details><summary>Transcript</summary><pre id="transcript"></pre></details></div>
+</section></div>
+<footer>Visual focus describes visible head orientation, not mental attention. Missing names, deadlines or camera evidence remain unspecified.</footer>
+</main><script src="/static/meet.js"></script></body></html>

@@ -1,0 +1,16 @@
+{
+  "source": "Meeting_Intelligence_Full_Paper_Draft.docx",
+  "output": "Meeting_Intelligence_Paper_Simplified.docx",
+  "source_sha256": "4772a534c0ebf92140b31f48bf0bc4d9cf6210255dc8a123da7f8e77eb5f7275",
+  "tables_identical": true,
+  "table_count": 3,
+  "table_hashes": [
+    "7894e4ea4eff871198a08fb278fcb5aec531f7571f78df116a0708f61335bbc3",
+    "d896d2d0e57aa35bcfdc555ffba0d28114e5fa05428a35ca1a95794bba8781b1",
+    "0c13ead7a0af54f0d52b416758fb9704311896254d38b473bae1513cdb6adc1d"
+  ],
+  "paragraphs_rewritten": 36,
+  "paragraphs_removed": 3,
+  "words_before": 3058,
+  "words_after": 1956
+}

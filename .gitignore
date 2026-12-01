@@ -1,0 +1,52 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+bot/_bot_profile/
+bot/_captures/
+desktop_sessions/
+live/session_recordings/
+reports/
+logs/
+debug_name_regions/
+models/
+vision/models/
+data/sample_meetings/
+
+# --- Local-only data: recordings, reports, personal info (never commit) ---
+data/
+live/app_chunks/
+live/test_chunks/
+live/live_report/
+live/_deprecated_live_transcript/
+output/**/*.html
+output/**/*.json
+names.json
+analysis_cache/
+bot/_failure_*.png
+bot/_login_check.png
+bot/_artifact_*.html
+docs/research/qa_*/
+docs/research/*_render/
+
+# Audio / video / archives anywhere in the tree
+*.wav
+*.mp3
+*.m4a
+*.mp4
+*.avi
+*.mkv
+*.webm
+*.zip
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.log
+
+# Generated validation reports (contain real transcripts/names) - keep local
+app/static/presentation-validation/
+app/static/three-person-validation/

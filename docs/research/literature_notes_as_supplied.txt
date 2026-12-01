@@ -1,0 +1,95 @@
+Beyond the Transcript: Multimodal Meeting Intelligence from Screen Capture(iguess)
+Problem Statement
+Meeting assistants today are transcript tools. They capture what was said, and nothing about what happened in the room — who was actually present, who could be seen, whether anyone was still paying attention, or who was presenting while they spoke.
+The research needed to close that gap exists, but not under the conditions a real user faces. Active speaker detection and engagement estimation assume clean, per-participant video streams; engagement datasets assume a single person facing a webcam; and deployed meeting tools are text-only. Nobody addresses the ordinary case: one screen recording of a conferencing grid, several participants, some with cameras off, on a laptop with no GPU.
+This project builds a meeting analysis system for exactly those conditions. From the recording alone it produces a speaker-attributed transcript, per-participant attention and participation reporting, and detection of screen-sharing periods together with who was speaking during them. Its central design commitment is that the system must know the limits of its own evidence: it reports how much of each participant it could actually see, declines to report attention when it could not see them, and suspends attention measurement entirely while a screen is being shared — so that “camera off” is never reported as “not paying attention”.
+The system is a proof of concept. It is developed and evaluated on short meetings with a small number of participants, and is not intended in its current form to scale to long calls or large groups.
+papers
+ 1. Tracking Virtual Meetings in the Wild: Re-identification in Multi-Participant Virtual Meetings
+ECCV 2024 Workshop
+Link: [https://arxiv.org/abs/2409.09841](https://arxiv.org/abs/2409.09841)
+Gap: Analyses the meeting grid using vision only. It processes no audio at all, so it offers no speaker attribution and cannot say who spoke — it stops at detecting and counting unique participants. Screen sharing is named as something that reshuffles the grid and disrupts tracking, but is never detected. The authors also state that the approach is not real-time, and that no open-source benchmark exists for this task.
+2. FaceNet: A Unified Embedding for Face Recognition and Clustering
+CVPR 2015
+Link: [https://arxiv.org/abs/1503.03832](https://arxiv.org/abs/1503.03832)
+Gap: Defines a distance metric for face similarity, framed around comparing faces one at a time. It does not address how to assign several simultaneously visible faces to identities within a single frame, which is the situation a multi-participant grid always presents. The many-to-many assignment step is left open.
+3. BlazeFace: Sub-millisecond Neural Face Detection on Mobile GPUs
+CVPR Workshop 2019
+Link: [https://arxiv.org/abs/1907.05047](https://arxiv.org/abs/1907.05047)
+Gap: A short-range detector, designed for a face occupying a large portion of the frame. Its behaviour on small, distant faces — several people captured by a single room camera, or heavily shrunken video tiles — is outside its design envelope and is not characterised anywhere in the literature. This bounds what any system built on it can claim to cover.
+4. Real-time Facial Surface Geometry from Monocular Video on Mobile GPUs (MediaPipe Face Mesh)
+CVPR Workshop 2019
+Link: [https://arxiv.org/abs/1907.06724](https://arxiv.org/abs/1907.06724)
+Gap: Provides facial geometry and head orientation only. It offers no interpretation layer — no notion of attention, speaking activity, or how to handle scenes containing many faces of differing sizes and quality at once.
+5. AVA-ActiveSpeaker: An Audio-Visual Dataset for Active Speaker Detection
+ICASSP 2020
+Link: [https://arxiv.org/abs/1901.01342](https://arxiv.org/abs/1901.01342)
+Gap: Defines the active speaker detection task over labelled per-face video tracks extracted from source footage. It assumes access to individual video streams, so it does not apply to a single composited recording of a conferencing interface where no per-participant stream exists.
+6. Is Someone Speaking? Exploring Long-term Temporal Features for Audio-visual Active Speaker Detection (TalkNet)
+ACM Multimedia 2021
+Link: [https://arxiv.org/abs/2107.06592](https://arxiv.org/abs/2107.06592)
+Gap: Requires cropped per-participant face tracks paired with clean audio. There is no evaluation on composited conferencing layouts, where tiles are small, change position, and are re-encoded by the recording pipeline.
+7. Blendshapes GHUM: Real-time Monocular Facial Blendshape Prediction
+arXiv 2023
+Link: [https://arxiv.org/abs/2309.05782](https://arxiv.org/abs/2309.05782)
+Gap: Validated for animation fidelity rather than as a behavioural signal. Its reliability as an indicator of speaking activity is not established, and its behaviour on small, low-resolution, or partially occluded faces — a hand resting near the chin, for instance — is unaddressed.
+8. Computer-vision based attention monitoring for online meetings
+PRAI 2022 (IEEE)
+Link: [https://ieeexplore.ieee.org/document/9904097](https://ieeexplore.ieee.org/document/9904097)
+Gap: Relies on extracting individual video-feed windows and tracking gaze. Reported to struggle when several participants join from one physical location, and when tile positions change during a meeting. Participants with cameras switched off are not handled.
+9. Analyzing Participants' Engagement during Online Meetings Using Unsupervised Remote Photoplethysmography with Behavioral Features
+arXiv 2024
+Link: [https://arxiv.org/abs/2404.04394](https://arxiv.org/abs/2404.04394)
+Gap: Measures engagement from physiological signals recovered from video (heart-rate variability via remote photoplethysmography), reporting 94-96% accuracy. It depends on a clear, continuous view of each participant's face for the signal to exist at all, and reports best results only with observation windows of two to four minutes. Participants who are not visible, or visible only intermittently, fall outside the method entirely.
+10. Glass Chirolytics: Reciprocal Compositing and Shared Gestural Control for Face-to-Face Collaborative Visualization at a Distance
+arXiv 2026
+Link: [https://www.alphaxiv.org/abs/2603.05864](https://www.alphaxiv.org/abs/2603.05864)
+Gap: Observes directly that during screen sharing in videoconference conversations, nonverbal communication is largely ignored. It responds by redesigning the interface, rather than by analysing meetings as they are already recorded, so the problem remains open for existing recordings.
+11. pyannote.audio: Neural Building Blocks for Speaker Diarization
+ICASSP 2020
+Link: [https://arxiv.org/abs/1911.01255](https://arxiv.org/abs/1911.01255)
+Gap: Evaluated on corpora recorded with close-talking microphones, one per speaker. There is no characterisation of performance on a single mixed audio stream captured from a machine's output, where every voice has already been compressed by the conferencing platform.
+12. Robust Speech Recognition via Large-Scale Weak Supervision (Whisper)
+ICML 2023
+Link: [https://arxiv.org/abs/2212.04356](https://arxiv.org/abs/2212.04356)
+Gap: Does not address hallucination on silent or near-silent audio. The model can return fluent, well-formed text for segments containing no speech, and the paper offers no detection or mitigation for this failure mode.
+13. PriorNet: Prior-Guided Engagement Estimation from Face Video
+arXiv 2026
+Link: [https://www.alphaxiv.org/abs/2605.03615](https://www.alphaxiv.org/abs/2605.03615)
+Gap: Acknowledges that facial evidence for engagement is often incomplete, and responds by using priors to produce an estimate regardless. It does not consider the alternative of declining to report a figure when the evidence is insufficient, so there is no notion of abstaining rather than estimating.
+14. DAiSEE: Towards User Engagement Recognition in the Wild
+arXiv 2016
+Link: [https://arxiv.org/abs/1609.01885](https://arxiv.org/abs/1609.01885)
+Gap: Built from single-user webcam footage in which one person faces the camera throughout. The labels do not transfer to multi-participant grids, where tiles are small and looking away from the camera is often legitimate rather than a sign of disengagement.
+15. Multimodal Engagement Analysis from Facial Videos in the Classroom
+arXiv 2021
+Link: [https://arxiv.org/abs/2101.04215](https://arxiv.org/abs/2101.04215)
+Gap: Assumes classroom cameras with stable seating and every participant continuously visible. It offers no treatment of participants who are not visible at all for part or all of a session, which is routine in remote meetings.
+16. Engagement Measurement Based on Facial Landmarks and Spatial-Temporal Graph Convolutional Networks
+arXiv 2024
+Link: [https://arxiv.org/abs/2403.17175](https://arxiv.org/abs/2403.17175)
+Gap: Models engagement from continuous landmark sequences for a single visible subject. It assumes an uninterrupted stream of facial evidence, and does not address intermittent visibility or scenes containing several participants at differing scales.
+17. Private Eyes, They See Your Every Move: Workplace Surveillance and Worker Well-Being
+2024
+Link: [https://pmc.ncbi.nlm.nih.gov/articles/PMC11300163/](https://pmc.ncbi.nlm.nih.gov/articles/PMC11300163/)
+Gap: Documents the harms of workplace monitoring, including effects on well-being and anticipatory conformity among those being measured. It offers no technical guidance for systems that report on people, so the question of how such a system should behave when its evidence is weak is left entirely open.
+18. Nonverbal Overload: A Theoretical Argument for the Causes of Zoom Fatigue
+Technology, Mind and Behavior, 2021
+Link: [https://vhil.stanford.edu/sites/g/files/sbiybj29011/files/media/file/bailenson-apa-nonverbal-overload.pdf](https://vhil.stanford.edu/sites/g/files/sbiybj29011/files/media/file/bailenson-apa-nonverbal-overload.pdf)
+Gap: Argues that videoconferencing systematically distorts nonverbal behaviour relative to in-person interaction — gaze in particular, since a grid of faces produces sustained mutual eye contact that never occurs face to face. The arguments are explicitly theoretical and stated as awaiting experimental confirmation, and no measurement method adjusted for that distortion is proposed. Behavioural measures validated in person therefore remain unvalidated in this medium.
+19. QMSum: A New Benchmark for Query-based Multi-domain Meeting Summarization
+NAACL 2021
+Link: [https://arxiv.org/abs/2104.05938](https://arxiv.org/abs/2104.05938)
+Gap: Evaluated on gold human transcripts with correct speaker labels. It does not consider the errors introduced upstream by automatic transcription and speaker attribution, nor how those errors compound when a summary is generated from imperfect input.
+20. Summaries, Highlights, and Action Items: Design, implementation and evaluation of an LLM-powered meeting recap system
+arXiv 2023 / 2024
+Link: [https://arxiv.org/abs/2307.15793](https://arxiv.org/abs/2307.15793)
+Gap: A text-only system. It has no visual signal whatsoever, so it cannot report who was actually present, who was visible, or whether participants were attending — and it identifies hallucination as an unresolved problem.
+21. The AMI Meeting Corpus: A Pre-announcement
+MLMI 2005
+Link: [https://link.springer.com/chapter/10.1007/11677482_3](https://link.springer.com/chapter/10.1007/11677482_3)
+Gap: The principal annotated multimodal meeting corpus, but its video is a single wide room camera of people seated around a table. It contains no video-conferencing-layout footage, so it cannot serve as ground truth for grid-based meeting analysis — and no public benchmark covering that layout currently exists.
+22. Automatic nonverbal analysis of social interaction in small groups: A review
+Image and Vision Computing, 2009
+Link: [https://www.idiap.ch/~gatica/publications/Gatica-ivc09.pdf](https://www.idiap.ch/~gatica/publications/Gatica-ivc09.pdf)
+Gap: Establishes that nonverbal cues such as speaking time, attention and interruptions carry real information about participation and dominance. However, it predates videoconferencing as the dominant meeting medium and assumes instrumented rooms with a dedicated microphone and camera per participant.

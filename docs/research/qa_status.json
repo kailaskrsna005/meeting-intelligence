@@ -1,0 +1,18 @@
+{
+  "date": "2026-10-18",
+  "artifact": "Meeting_Intelligence_Paper_Outline.docx",
+  "reference_unchanged": true,
+  "author_placeholders": ["Author 1", "Author 2", "Author 3", "Author 4"],
+  "inherited_names_or_project_text_found": false,
+  "inherited_media_parts": 0,
+  "sections": 2,
+  "pages": 3,
+  "render_engine": "Installed Microsoft Word PDF export",
+  "standard_renderer_limitation": "LibreOffice is not installed; Word successfully rendered both reference and output.",
+  "visual_check": "All three final pages inspected; no clipping or overlapping content. Original six template pages inspected as a contact sheet.",
+  "literature_entries_audited": 22,
+  "full_text_access_limit": "IEEE 9904097 detailed limitations remain unverified; other abstract-only checks are explicitly labeled.",
+  "live_results": "pending",
+  "submission_ready": false,
+  "remaining": ["Live-run measurements", "Human reference annotation for accuracy claims", "Final bibliography metadata", "Expand outline into final manuscript"]
+}

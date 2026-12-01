@@ -1,0 +1,9 @@
+# Optional historical upload/local-model experiments. Not needed for the supported app.
+-r requirements.txt
+openai-whisper
+pyannote.audio
+librosa
+deepface
+tf-keras
+pytesseract
+streamlit

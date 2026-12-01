@@ -1,0 +1,2 @@
+# Optional local paper-evaluation instrumentation; not needed to run the app.
+psutil==7.2.2

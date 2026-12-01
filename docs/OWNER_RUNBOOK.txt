@@ -1,0 +1,57 @@
+MEETING INTELLIGENCE — RUNNING TOMORROW'S MEETING
+
+1. Double-click start_app.bat in the meeting-analyzer folder. Keep its window
+   open until the report finishes. Open http://127.0.0.1:5055/ if necessary.
+2. Paste the Google Meet link. Select 3, 5 or 10 minutes; use 3 for the demo.
+3. Settings > Check connection checks local configuration only. It cannot
+   confirm provider balance, credentials or Google sign-in.
+4. Click Join & record. The dedicated bot browser automatically asks to join.
+   The meeting host admits it. If Google requires sign-in, complete that in
+   the bot browser. Do not launch another bot using the same profile.
+5. Start the test conversation when the dashboard says Recording. Keep camera
+   tiles visible in the bot browser. Do not minimize/close it or leave chat
+   covering the participants. Watch for unavailable/black-camera warnings.
+6. Speak naturally, taking turns. Say one explicit decision and one accepted
+   task with an owner and deadline. Include a suggestion that nobody accepts
+   to check that it is not incorrectly treated as an assigned task.
+7. The timer stops recording automatically. Stop & build report ends it early.
+   Keep the app running while Preparing your report is shown.
+8. The report opens below automatically. Open full report provides a full-page
+   view; Back to dashboard returns to the app.
+9. Review uncertain names and findings. Saving names requires Rebuild report.
+   Editing summary/decisions/tasks updates the report without a new AI call.
+10. Download report saves a standalone HTML report with embedded images when
+    available. Download transcript saves text. You can open the HTML offline.
+
+RECOVERY
+If processing fails, select the saved meeting, read Recording details, resolve
+the reported provider/setup issue, then click Build/Rebuild report. A previous
+report is retained during failed rebuilds. Never start another recording while
+one is processing. If the server closes, reopen start_app.bat; saved meetings
+remain available. A failed or silent recording cannot recover absent speech.
+
+WHAT WAS VERIFIED TODAY
+96 Python regression tests, 14 JavaScript tests, two real saved bot recordings
+through the production supervised worker, automatic recording-completion to
+analysis handoff with replayed capture, review persistence, stale-edit rejection,
+audio seeking, report/transcript exports, worker failure and retry. Browser
+dashboard/report/back navigation and a byte-identical HTML download passed.
+Saved frame report images are embedded for offline viewing.
+
+BOUNDARIES OF THE TEST
+Saved replay uses cached provider outputs; it does not re-measure fresh ASR,
+Jev or LLM accuracy. Capture completion used a replay substitute, not a new Meet.
+Tomorrow must verify admission, fresh audio, usable named camera frames,
+automatic identity through speaker changes, and current provider availability.
+No AI assistant is required to operate the normal dashboard workflow.
+
+FIXES TODAY
+Added an explicit Download report action and attachment URLs for exports.
+Recovered status polling now clears its own old connection error, without
+clearing unrelated review/action errors. Added regression tests for both.
+Added benchmark/premeeting_readiness.py for reproducible saved-copy acceptance
+with real worker processes and outbound connections blocked.
+
+Evidence: reports/readiness_2026-10-18/summary.json and test logs;
+reports/premeeting_readiness_1792344271/results.json and copied replay outputs.
+Original recordings and reports were not modified by the replay tests.
